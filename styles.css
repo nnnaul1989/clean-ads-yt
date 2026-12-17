@@ -1,0 +1,13 @@
+/* Ẩn các banner, overlay và slot quảng cáo trên YouTube */
+.ytp-ad-overlay-container,
+.ytp-ad-text-overlay,
+.ytp-ad-image-overlay,
+#player-ads,
+#masthead-ad,
+ytd-ad-slot-renderer,
+ytd-banner-promo-renderer,
+ytd-promoted-sparkles-web-renderer,
+ytd-display-ad-renderer,
+ytd-companion-slot-renderer {
+  display: none !important;
+}

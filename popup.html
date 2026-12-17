@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      width: 240px;
+      padding: 14px;
+      margin: 0;
+      background: #181818;
+      color: #f1f1f1;
+    }
+    h1 {
+      font-size: 15px;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #272727;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .count {
+      font-weight: 600;
+      color: #3ea6ff;
+    }
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Clean Ads YT</h1>
+  <div class="row">
+    <span>Bật bỏ qua quảng cáo</span>
+    <input type="checkbox" id="toggle" checked />
+  </div>
+  <div class="row">
+    <span>Đã bỏ qua</span>
+    <span class="count" id="count">0</span>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
