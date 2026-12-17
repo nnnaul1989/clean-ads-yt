@@ -4,7 +4,8 @@
     ".ytp-ad-skip-button",
     ".ytp-ad-skip-button-modern",
     ".ytp-ad-skip-button-slot button",
-    "button.ytp-ad-skip-button-modern"
+    ".ytp-ad-skip-button-container",
+    'button[id^="skip-button"]'
   ];
 
   let isEnabled = true;
@@ -29,12 +30,25 @@
     });
   }
 
+  function triggerClick(el) {
+    const opts = { bubbles: true, cancelable: true, view: window };
+    el.dispatchEvent(new PointerEvent("pointerdown", opts));
+    el.dispatchEvent(new MouseEvent("mousedown", opts));
+    el.dispatchEvent(new PointerEvent("pointerup", opts));
+    el.dispatchEvent(new MouseEvent("mouseup", opts));
+    el.dispatchEvent(new MouseEvent("click", opts));
+    el.click();
+  }
+
   function clickSkipButton() {
     for (const selector of SKIP_SELECTORS) {
-      const btn = document.querySelector(selector);
-      if (btn && btn.offsetParent !== null) {
-        btn.click();
-        return true;
+      const buttons = document.querySelectorAll(selector);
+      for (const btn of buttons) {
+        const rect = btn.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0 && !btn.disabled) {
+          triggerClick(btn);
+          return true;
+        }
       }
     }
     return false;
@@ -64,9 +78,13 @@
       video.playbackRate = 16;
 
       if (Number.isFinite(video.duration) && video.duration > 0) {
-        if (video.currentTime < video.duration - 0.1) {
-          video.currentTime = video.duration - 0.1;
+        if (video.currentTime < video.duration) {
+          video.currentTime = video.duration;
         }
+      }
+
+      if (video.paused) {
+        video.play().catch(() => {});
       }
 
       // Bấm nút Skip nếu có

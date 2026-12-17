@@ -8,6 +8,9 @@ ytd-ad-slot-renderer,
 ytd-banner-promo-renderer,
 ytd-promoted-sparkles-web-renderer,
 ytd-display-ad-renderer,
-ytd-companion-slot-renderer {
+ytd-companion-slot-renderer,
+ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+ytd-rich-item-renderer:has(ytd-banner-promo-renderer),
+ytd-rich-item-renderer:has(ytd-promoted-sparkles-web-renderer) {
   display: none !important;
 }
