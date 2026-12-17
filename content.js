@@ -58,6 +58,9 @@
   function handleAds() {
     if (!isEnabled) return;
 
+    // Luôn thử bấm nút Bỏ qua nếu đang hiển thị (kể cả màn hình tĩnh sau khi hết video quảng cáo)
+    clickSkipButton();
+
     const player = document.querySelector("#movie_player, .html5-video-player");
     const video = document.querySelector("video.html5-main-video");
     if (!player || !video) return;
