@@ -10,6 +10,7 @@
 
   let isEnabled = true;
   let wasAdPlaying = false;
+  let hasSeekedCurrentAd = false;
   let savedMuted = false;
   let savedPlaybackRate = 1;
 
@@ -71,16 +72,24 @@
         savedMuted = video.muted;
         savedPlaybackRate = video.playbackRate || 1;
         wasAdPlaying = true;
+        hasSeekedCurrentAd = false;
       }
 
       // Tắt tiếng và tua nhanh quảng cáo
       video.muted = true;
       video.playbackRate = 16;
 
-      if (Number.isFinite(video.duration) && video.duration > 0) {
-        if (video.currentTime < video.duration) {
-          video.currentTime = video.duration;
-        }
+      // Chỉ tua 1 lần khi video đã sẵn sàng để tránh bị kẹt trạng thái buffering/seeking
+      if (
+        !hasSeekedCurrentAd &&
+        video.readyState >= 2 &&
+        !video.seeking &&
+        Number.isFinite(video.duration) &&
+        video.duration > 1 &&
+        video.currentTime < video.duration - 0.5
+      ) {
+        video.currentTime = video.duration - 0.25;
+        hasSeekedCurrentAd = true;
       }
 
       if (video.paused) {
@@ -94,27 +103,11 @@
       video.muted = savedMuted;
       video.playbackRate = savedPlaybackRate;
       wasAdPlaying = false;
+      hasSeekedCurrentAd = false;
       incrementSkippedCount();
     }
   }
 
-  // Theo dõi thay đổi DOM trong trình phát
-  const observer = new MutationObserver(() => {
-    handleAds();
-  });
-
-  function startObserving() {
-    const target = document.body;
-    if (!target) return;
-    observer.observe(target, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["class"]
-    });
-  }
-
-  startObserving();
-  // Kiểm tra định kỳ phòng trường hợp sự kiện DOM không kích hoạt kịp
-  setInterval(handleAds, 300);
+  // Kiểm tra định kỳ nhẹ nhàng, tránh MutationObserver trên toàn trang gây treo tab
+  setInterval(handleAds, 250);
 })();
